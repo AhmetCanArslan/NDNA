@@ -1,5 +1,8 @@
 package com.arslan.ndna.ui
 
+import android.text.format.DateUtils
+import java.time.Instant
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -65,6 +68,9 @@ fun AppCard(
             ) {
                 Badge(item.source, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
                 item.stars?.let { StarBadge(it) }
+                relativeTime(item.updatedAt)?.let {
+                    Badge(it, MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+                }
                 item.matches.take(3).forEach {
                     Badge(
                         it,
@@ -161,6 +167,15 @@ internal fun StarBadge(stars: Int) {
         }
     }
 }
+
+/** ISO-8601 timestamp → localized "3 days ago", or null if missing/unparseable. */
+private fun relativeTime(iso: String): String? = runCatching {
+    DateUtils.getRelativeTimeSpanString(
+        Instant.parse(iso).toEpochMilli(),
+        System.currentTimeMillis(),
+        DateUtils.MINUTE_IN_MILLIS
+    ).toString()
+}.getOrNull()
 
 @Composable
 private fun Badge(

@@ -16,8 +16,7 @@ object Matcher {
 
     private fun filterChips(f: Filters, haystack: String, language: String?): List<String> =
         langChips(f, language) + listOfNotNull(
-            "shizuku".takeIf { f.shizuku == Triple3.YES || haystack.contains("shizuku") },
-            f.recency.label.takeIf { f.recency.minutes != null }
+            "shizuku".takeIf { f.shizuku == Triple3.YES || haystack.contains("shizuku") }
         )
 
     /** Only the selected langs the repo actually uses, per GitHub's own `language` field. */
